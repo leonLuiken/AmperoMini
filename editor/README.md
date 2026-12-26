@@ -50,3 +50,16 @@ De Ampero Mini is **USB-MIDI Class Compliant** (`VID 0x84EF`, `PID 0x0080`, poor
 ```bash
 PYTHONPATH=editor .venv/bin/pytest editor/tests -v
 ```
+
+## Standalone Linux-pakketten bouwen
+
+Om een losse executable, draagbare `.tar.gz` en Debian/Ubuntu `.deb` te bouwen (inclusief Python, Qt6, `rtmidi`, `libxcb-cursor.so.0`, `catalog.json` en `SysBank.bin`):
+
+```bash
+.venv/bin/python editor/packaging/build_linux.py
+```
+
+De gegenereerde bestanden verschijnen in `editor/dist/`:
+- `ampero-mini-editor` — losse single-file Linux binary (x86_64)
+- `ampero-mini-editor-0.1.0-linux-x86_64.tar.gz` — draagbaar archief met `install-user.sh`, icoon en `.desktop`
+- `ampero-mini-editor_0.1.0_amd64.deb` — direct te installeren met `sudo apt install ./editor/dist/ampero-mini-editor_0.1.0_amd64.deb`

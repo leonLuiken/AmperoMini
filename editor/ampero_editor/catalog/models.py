@@ -3,13 +3,24 @@
 from __future__ import annotations
 
 import json
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from .formatters import ARGUMENT_TABLES, DLY_STR_NUM, MIC_TYPES, SUBDIVISIONS, val_to_str
 
-CATALOG_PATH = Path(__file__).resolve().parent / "catalog.json"
+
+def _resolve_catalog_path() -> Path:
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        bundled = Path(meipass) / "ampero_editor" / "catalog" / "catalog.json"
+        if bundled.exists():
+            return bundled
+    return Path(__file__).resolve().parent / "catalog.json"
+
+
+CATALOG_PATH = _resolve_catalog_path()
 
 
 @dataclass(frozen=True)

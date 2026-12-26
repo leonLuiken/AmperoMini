@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Ampero Mini Editor
+Comment=Linux-native USB-MIDI editor for Hotone Ampero Mini (V2.2)
+Exec=ampero-mini-editor
+Icon=ampero-mini-editor
+Terminal=false
+Categories=AudioVideo;Audio;Music;Midi;
+Keywords=Hotone;Ampero;Mini;Guitar;MIDI;Pedal;Effects;
+StartupWMClass=ampero-mini-editor

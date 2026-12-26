@@ -6,6 +6,7 @@ USB-MIDI SysEx & CC protocol of MainMCU/Components/MIDI/MidiDeal.c.
 
 from __future__ import annotations
 
+import sys
 import threading
 import time
 from pathlib import Path
@@ -16,7 +17,17 @@ from . import codec
 from . import constants as C
 from .transport import MidiTransport
 
-DEFAULT_SYSBANK_PATH = Path(__file__).resolve().parents[3] / "Tools" / "Bin" / "SysBank.bin"
+
+def _resolve_sysbank_path() -> Path:
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        bundled = Path(meipass) / "ampero_editor" / "data" / "SysBank.bin"
+        if bundled.exists():
+            return bundled
+    return Path(__file__).resolve().parents[3] / "Tools" / "Bin" / "SysBank.bin"
+
+
+DEFAULT_SYSBANK_PATH = _resolve_sysbank_path()
 
 
 class AmperoMiniSimulator(MidiTransport):
